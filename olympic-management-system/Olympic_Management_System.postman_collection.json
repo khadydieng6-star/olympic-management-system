@@ -1,0 +1,378 @@
+{
+  "info": {
+    "name": "Olympic Management System - API REST",
+    "description": "Collection complète des routes REST du projet Olympic Management System (Gestion des JO). Utilise la variable {{base_url}} = http://localhost:8082",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8082" }
+  ],
+  "item": [
+    {
+      "name": "Athletes",
+      "item": [
+        {
+          "name": "Creer un athlete",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"sexe\": \"F\",\n  \"dateNaissance\": \"2000-05-14\",\n  \"nationalite\": \"Senegal\",\n  \"discipline\": \"Athletisme\",\n  \"taille\": 1.72,\n  \"poids\": 60.5\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/athletes", "host": ["{{base_url}}"], "path": ["api", "athletes"] }
+          }
+        },
+        {
+          "name": "Lister tous les athletes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/athletes", "host": ["{{base_url}}"], "path": ["api", "athletes"] }
+          }
+        },
+        {
+          "name": "Voir un athlete par id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/athletes/1", "host": ["{{base_url}}"], "path": ["api", "athletes", "1"] }
+          }
+        },
+        {
+          "name": "Modifier un athlete (complet - PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Diop\",\n  \"prenom\": \"Awa\",\n  \"sexe\": \"F\",\n  \"dateNaissance\": \"2000-05-14\",\n  \"nationalite\": \"Senegal\",\n  \"discipline\": \"Athletisme\",\n  \"taille\": 1.73,\n  \"poids\": 61\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/athletes/1", "host": ["{{base_url}}"], "path": ["api", "athletes", "1"] }
+          }
+        },
+        {
+          "name": "Modifier un athlete (partiel - PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poids\": 61.5\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/athletes/1", "host": ["{{base_url}}"], "path": ["api", "athletes", "1"] }
+          }
+        },
+        {
+          "name": "Supprimer un athlete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/athletes/1", "host": ["{{base_url}}"], "path": ["api", "athletes", "1"] }
+          }
+        },
+        {
+          "name": "Recherche multicritere (par nationalite)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/athletes/recherche?nationalite=Senegal",
+              "host": ["{{base_url}}"], "path": ["api", "athletes", "recherche"],
+              "query": [{ "key": "nationalite", "value": "Senegal" }]
+            }
+          }
+        },
+        {
+          "name": "Recherche multicritere (par nom)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/athletes/recherche?nom=Diop",
+              "host": ["{{base_url}}"], "path": ["api", "athletes", "recherche"],
+              "query": [{ "key": "nom", "value": "Diop" }]
+            }
+          }
+        },
+        {
+          "name": "Recherche multicritere (par discipline)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/athletes/recherche?discipline=Athletisme",
+              "host": ["{{base_url}}"], "path": ["api", "athletes", "recherche"],
+              "query": [{ "key": "discipline", "value": "Athletisme" }]
+            }
+          }
+        },
+        {
+          "name": "Recherche multicritere (par sexe)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/athletes/recherche?sexe=F",
+              "host": ["{{base_url}}"], "path": ["api", "athletes", "recherche"],
+              "query": [{ "key": "sexe", "value": "F" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Disciplines",
+      "item": [
+        {
+          "name": "Creer une discipline",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Athletisme\",\n  \"description\": \"Courses, sauts et lancers\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/disciplines", "host": ["{{base_url}}"], "path": ["api", "disciplines"] }
+          }
+        },
+        {
+          "name": "Lister toutes les disciplines",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/disciplines", "host": ["{{base_url}}"], "path": ["api", "disciplines"] }
+          }
+        },
+        {
+          "name": "Voir une discipline par id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/disciplines/1", "host": ["{{base_url}}"], "path": ["api", "disciplines", "1"] }
+          }
+        },
+        {
+          "name": "Modifier une discipline",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Athletisme\",\n  \"description\": \"Courses, sauts, lancers et marathon\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/disciplines/1", "host": ["{{base_url}}"], "path": ["api", "disciplines", "1"] }
+          }
+        },
+        {
+          "name": "Supprimer une discipline",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/disciplines/1", "host": ["{{base_url}}"], "path": ["api", "disciplines", "1"] }
+          }
+        },
+        {
+          "name": "Athletes d'une discipline",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/disciplines/Athletisme/athletes", "host": ["{{base_url}}"], "path": ["api", "disciplines", "Athletisme", "athletes"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Epreuves",
+      "item": [
+        {
+          "name": "Creer une epreuve",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"100m\",\n  \"date\": \"2026-08-10\",\n  \"lieu\": \"Stade Dakar\",\n  \"discipline\": { \"id\": 1 }\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/epreuves", "host": ["{{base_url}}"], "path": ["api", "epreuves"] }
+          }
+        },
+        {
+          "name": "Lister toutes les epreuves",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/epreuves", "host": ["{{base_url}}"], "path": ["api", "epreuves"] }
+          }
+        },
+        {
+          "name": "Voir une epreuve par id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/epreuves/1", "host": ["{{base_url}}"], "path": ["api", "epreuves", "1"] }
+          }
+        },
+        {
+          "name": "Modifier une epreuve",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"100m\",\n  \"date\": \"2026-08-11\",\n  \"lieu\": \"Stade Dakar\",\n  \"discipline\": { \"id\": 1 }\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/epreuves/1", "host": ["{{base_url}}"], "path": ["api", "epreuves", "1"] }
+          }
+        },
+        {
+          "name": "Supprimer une epreuve",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/epreuves/1", "host": ["{{base_url}}"], "path": ["api", "epreuves", "1"] }
+          }
+        },
+        {
+          "name": "Recherche par date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/epreuves/recherche/date?date=2026-08-10",
+              "host": ["{{base_url}}"], "path": ["api", "epreuves", "recherche", "date"],
+              "query": [{ "key": "date", "value": "2026-08-10" }]
+            }
+          }
+        },
+        {
+          "name": "Recherche par discipline",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/epreuves/recherche/discipline?nom=Athletisme",
+              "host": ["{{base_url}}"], "path": ["api", "epreuves", "recherche", "discipline"],
+              "query": [{ "key": "nom", "value": "Athletisme" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resultats",
+      "item": [
+        {
+          "name": "Creer un resultat (medaille auto)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athlete\": { \"id\": 1 },\n  \"epreuve\": { \"id\": 1 },\n  \"performance\": \"9.85s\",\n  \"rang\": 1\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/resultats", "host": ["{{base_url}}"], "path": ["api", "resultats"] }
+          }
+        },
+        {
+          "name": "Lister tous les resultats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/resultats", "host": ["{{base_url}}"], "path": ["api", "resultats"] }
+          }
+        },
+        {
+          "name": "Voir un resultat par id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/resultats/1", "host": ["{{base_url}}"], "path": ["api", "resultats", "1"] }
+          }
+        },
+        {
+          "name": "Resultats d'un athlete",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/resultats/athlete/1", "host": ["{{base_url}}"], "path": ["api", "resultats", "athlete", "1"] }
+          }
+        },
+        {
+          "name": "Podium d'une epreuve",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/resultats/epreuve/1/podium", "host": ["{{base_url}}"], "path": ["api", "resultats", "epreuve", "1", "podium"] }
+          }
+        },
+        {
+          "name": "Supprimer un resultat",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/resultats/1", "host": ["{{base_url}}"], "path": ["api", "resultats", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medailles",
+      "item": [
+        {
+          "name": "Tableau des medailles (classement pays)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/medailles/tableau", "host": ["{{base_url}}"], "path": ["api", "medailles", "tableau"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Nombre total d'athletes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/dashboard/athletes/total", "host": ["{{base_url}}"], "path": ["api", "dashboard", "athletes", "total"] }
+          }
+        },
+        {
+          "name": "Nombre de pays participants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/dashboard/pays/total", "host": ["{{base_url}}"], "path": ["api", "dashboard", "pays", "total"] }
+          }
+        },
+        {
+          "name": "Nombre de medailles par type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/dashboard/medailles/total", "host": ["{{base_url}}"], "path": ["api", "dashboard", "medailles", "total"] }
+          }
+        },
+        {
+          "name": "Classement des pays par points",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/dashboard/classement/points", "host": ["{{base_url}}"], "path": ["api", "dashboard", "classement", "points"] }
+          }
+        },
+        {
+          "name": "Nombre de medailles par pays",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/dashboard/medailles/par-pays", "host": ["{{base_url}}"], "path": ["api", "dashboard", "medailles", "par-pays"] }
+          }
+        }
+      ]
+    }
+  ]
+}
